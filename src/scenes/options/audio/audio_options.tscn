@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cssc3wp0kqa0v"]
+
+[ext_resource type="Script" uid="uid://blgj03kl1ype6" path="res://src/scenes/options/audio/audio_options.gd" id="1_7gfut"]
+
+[node name="MasterVolume" type="VBoxContainer" unique_id=879101194]
+script = ExtResource("1_7gfut")
+target = 2
+
+[node name="Label" type="Label" parent="." unique_id=1941806034]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1371711921]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="CheckBox" type="CheckButton" parent="." unique_id=794742462]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute"

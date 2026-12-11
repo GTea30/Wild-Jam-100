@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://c6jj3im1rxr2m"]
+
+[ext_resource type="Script" uid="uid://c5ulcodk5n58a" path="res://src/scenes/options/saved_label.gd" id="1_bq461"]
+[ext_resource type="Script" uid="uid://coffiecnguyoc" path="res://src/scenes/options/resolution_options.gd" id="1_d7pqh"]
+[ext_resource type="Script" uid="uid://bmvsg6uu08yh0" path="res://src/scenes/options/screen_mode_options.gd" id="2_1f1pm"]
+[ext_resource type="PackedScene" uid="uid://cssc3wp0kqa0v" path="res://src/scenes/options/audio/audio_options.tscn" id="3_u4jee"]
+[ext_resource type="Script" uid="uid://bnxlnbpvh7cx8" path="res://src/scenes/options/save_button.gd" id="4_f4u6i"]
+[ext_resource type="Script" uid="uid://bxaeaiporq6d4" path="res://src/scenes/options/exit_button.gd" id="5_373s0"]
+
+[node name="Options" type="Control" unique_id=1298640845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1777065144]
+process_mode = 4
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7529412)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=663429349]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_top = -142.5
+offset_right = 68.5
+offset_bottom = 142.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SavedLabel" type="Label" parent="VBoxContainer" unique_id=246696287]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Options Saved!"
+horizontal_alignment = 1
+script = ExtResource("1_bq461")
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=524380659]
+layout_mode = 2
+current_tab = 1
+clip_tabs = false
+use_hidden_tabs_for_min_size = true
+
+[node name="Video" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1895504566]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Resolution" type="VBoxContainer" parent="VBoxContainer/TabContainer/Video" unique_id=1720219093]
+layout_mode = 2
+
+[node name="ResolutionLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Resolution" unique_id=1320298135]
+layout_mode = 2
+text = "Resolution"
+
+[node name="ResolutionOptions" type="OptionButton" parent="VBoxContainer/TabContainer/Video/Resolution" unique_id=1818802748]
+layout_mode = 2
+search_bar_enabled = true
+script = ExtResource("1_d7pqh")
+
+[node name="ScreenMode" type="VBoxContainer" parent="VBoxContainer/TabContainer/Video" unique_id=833035325]
+layout_mode = 2
+
+[node name="ScreenModeLabel" type="Label" parent="VBoxContainer/TabContainer/Video/ScreenMode" unique_id=414715060]
+layout_mode = 2
+text = "Screen Mode"
+
+[node name="ScreenModeOptions" type="OptionButton" parent="VBoxContainer/TabContainer/Video/ScreenMode" unique_id=1488580810]
+layout_mode = 2
+selected = 1
+item_count = 2
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Fullscreen"
+popup/item_1/id = 1
+script = ExtResource("2_1f1pm")
+
+[node name="Audio" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1435058208]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="MasterVolume" parent="VBoxContainer/TabContainer/Audio" unique_id=879101194 instance=ExtResource("3_u4jee")]
+layout_mode = 2
+target = 0
+
+[node name="MasterVolume2" parent="VBoxContainer/TabContainer/Audio" unique_id=1588467742 instance=ExtResource("3_u4jee")]
+layout_mode = 2
+target = 1
+
+[node name="MasterVolume3" parent="VBoxContainer/TabContainer/Audio" unique_id=455307000 instance=ExtResource("3_u4jee")]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=1320308717]
+layout_mode = 2
+text = "Save"
+script = ExtResource("4_f4u6i")
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1420395460]
+layout_mode = 2
+text = "Exit"
+script = ExtResource("5_373s0")
