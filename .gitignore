@@ -1,0 +1,7 @@
+.godot/
+/android/
+out/
+assets/**
+!assets/**/
+!assets/**/*.import
+docs/
